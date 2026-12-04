@@ -53,7 +53,7 @@ class SecureCookiesMiddleware(BaseHTTPMiddleware):
         included_cookies: Optional[List[str]] = None,
     ) -> None:
         super().__init__(app)
-        self.mfernet = MultiFernet(Fernet(s) for s in secrets)
+        self.mfernet = MultiFernet([Fernet(s) for s in secrets])
         self.discard_invalid = discard_invalid
         """ Discard any invalid / unencrypted cookies present in the request."""
         self.cookie_path = cookie_path
